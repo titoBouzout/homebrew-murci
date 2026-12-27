@@ -1,0 +1,35 @@
+name: check
+# The recipe as people get it, or the one of a commit of Murci not released yet.
+on:
+  push:
+    paths: ["Formula/**"]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: A commit of titoBouzout/murci, for a Mac to build
+        required: true
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.commit && '["macos-latest"]' || '["macos-latest", "ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    env:
+      COMMIT: ${{ inputs.commit }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v7
+      - if: inputs.commit
+        run: |
+          mkdir -p Formula
+          curl -fsSL "https://raw.githubusercontent.com/titoBouzout/murci/$COMMIT/distribution/homebrew/murci.rb" |
+            sed -e 's/tag: "v@VERSION@", //' -e 's/@VERSION@/0.0.1/' -e "s/@COMMIT@/$COMMIT/" > Formula/murci.rb
+      - run: |
+          test -x /home/linuxbrew/.linuxbrew/bin/brew && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap-new --no-git try/murci
+          cp Formula/murci.rb "$(brew --repository try/murci)/Formula/"
+          time brew install --verbose try/murci/murci
+          brew test try/murci/murci
+          file "$(brew --prefix)/bin/murci"
