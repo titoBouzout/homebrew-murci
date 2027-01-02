@@ -2,8 +2,8 @@ class Murci < Formula
   desc "Native code editor with Sublime syntax highlighting and language servers"
   homepage "https://murci.quack.uy"
   # Built where it is installed: what a Mac did not build itself, it warns about.
-  url "https://github.com/titoBouzout/murci.git", tag: "v1.0.2", revision: "0bdaff06401045157d48f639b1fb542d3e967aea"
-  version "1.0.2"
+  url "https://github.com/titoBouzout/murci.git", tag: "v1.0.3", revision: "fca26c0b9503f384ab1046dad4d748f1ebfab10a"
+  version "1.0.3"
   license "GPL-3.0-or-later"
 
   on_macos do
@@ -14,8 +14,8 @@ class Murci < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/titoBouzout/murci/releases/download/v1.0.2/murci-linux-x86_64.tar.gz"
-      sha256 "eb81fdd6bdce235b1bfdd8431840ae36acb044f876aced7bb1075ceee6da0138"
+      url "https://github.com/titoBouzout/murci/releases/download/v1.0.3/murci-linux-x86_64.tar.gz"
+      sha256 "3e8a4c49e4d7b61674f98aa6da97996ae9af280884b4abc3253a5514c44ab50a"
     end
   end
 
